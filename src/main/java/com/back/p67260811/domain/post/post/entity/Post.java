@@ -25,7 +25,7 @@ public class Post extends BaseEntity {
         this.content = content;
     }
 
-    @OneToMany(mappedBy = "post", cascade = {CascadeType.REMOVE, CascadeType.PERSIST})
+    @OneToMany(mappedBy = "post", cascade = {CascadeType.REMOVE, CascadeType.PERSIST}, orphanRemoval = true)
     private List<PostComment> comments = new ArrayList<>();
 
     public PostComment addComment(String content){
@@ -35,6 +35,9 @@ public class Post extends BaseEntity {
         return postComment;
     }
 
+    public void removeComment(int commentId) {
+        comments.removeIf(comment -> comment.getId()==commentId);
+    }
 }
 
 

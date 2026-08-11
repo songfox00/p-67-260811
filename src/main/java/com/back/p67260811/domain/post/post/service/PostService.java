@@ -21,6 +21,10 @@ public class PostService {
         return post;
     }
 
+    public void deleteComment(Post post, int commentId) {
+        post.removeComment(commentId);
+    }
+
     public List<Post> findAll(){
         return postRepository.findAll();
     }
@@ -35,4 +39,5 @@ public class PostService {
     public void flush(){
         postRepository.flush();
     }
+
 }

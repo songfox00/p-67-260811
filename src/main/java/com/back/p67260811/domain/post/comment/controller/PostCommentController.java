@@ -11,6 +11,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -44,5 +45,19 @@ public class PostCommentController {
         postService.flush();
 
         return "%d번 댓글이 성공적으로 등록되었습니다." .formatted(postComment.getId());
+    }
+
+    @GetMapping("/posts/{postId}/comments/{commentId}/delete")
+    @Transactional
+    @ResponseBody
+    public String delete(
+            @PathVariable int postId,
+            @PathVariable int commentId
+    ) {
+
+        Post post = postService.findById(postId).get();
+        postService.deleteComment(post, commentId);
+
+        return "%d번 댓글이 삭제되었습니다." .formatted(commentId);
     }
 }
