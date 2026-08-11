@@ -5,6 +5,8 @@ import com.back.p67260811.domain.post.post.repository.PostRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class PostService {
@@ -18,6 +20,9 @@ public class PostService {
         return post;
     }
 
+    public List<Post> findAll(){
+        return postRepository.findAll();
+    }
     public long count() {
         return postRepository.count();
     }
