@@ -1,10 +1,16 @@
 package com.back.p67260811.domain.post.post.entity;
 
+import com.back.p67260811.domain.post.comment.entity.PostComment;
 import com.back.p67260811.global.jpa.entity.BaseEntity;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.OneToMany;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @NoArgsConstructor
@@ -13,6 +19,22 @@ import lombok.NoArgsConstructor;
 public class Post extends BaseEntity {
     private String title;
     private String content;
+
+    public Post(String title, String content) {
+        this.title = title;
+        this.content = content;
+    }
+
+    @OneToMany(mappedBy = "post", cascade = {CascadeType.REMOVE, CascadeType.PERSIST})
+    private List<PostComment> comments = new ArrayList<>();
+
+    public PostComment addComment(String content){
+        PostComment postComment = new PostComment(content, this);
+        this.comments.add(postComment);
+
+        return postComment;
+    }
+
 }
 
 
