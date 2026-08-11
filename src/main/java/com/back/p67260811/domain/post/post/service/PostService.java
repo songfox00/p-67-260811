@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -26,4 +27,12 @@ public class PostService {
     public long count() {
         return postRepository.count();
     }
-}   
+
+    public Optional<Post> findById(int id) {
+        return this.postRepository.findById(id);
+    }
+
+    public void flush(){
+        postRepository.flush();
+    }
+}
