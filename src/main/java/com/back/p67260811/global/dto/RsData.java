@@ -1,0 +1,11 @@
+package com.back.p67260811.global.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+@AllArgsConstructor
+@Getter
+public class RsData {
+    private String resultCode;
+    private String msg;
+}
