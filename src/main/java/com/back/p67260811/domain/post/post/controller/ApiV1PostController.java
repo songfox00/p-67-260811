@@ -47,13 +47,8 @@ public class ApiV1PostController {
             String content
     ){}
 
-    record PostWriteResBody(
-            PostDto postDto,
-            long totalPostCount
-    ){}
-
     @PostMapping()
-    public RsData<PostWriteResBody> write(
+    public RsData<PostDto> write(
             @Valid @RequestBody PostWriteReqBody reqBody
     ){
         Post post = postService.write(reqBody.title,reqBody.content);
@@ -61,10 +56,7 @@ public class ApiV1PostController {
         return new RsData<>(
                 "201-1",
                 "%d번 글이 성공적으로 작성되었습니다." .formatted(post.getId()),
-                new PostWriteResBody(
-                        new PostDto(post),
-                        postService.count()
-                )
+                new PostDto(post)
         );
     }
 
