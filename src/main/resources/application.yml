@@ -20,6 +20,8 @@ spring:
       ddl-auto: update
     show-sql: true
 
+springdoc:
+  default-produces-media-type: application/json
 
 logging:
   level:

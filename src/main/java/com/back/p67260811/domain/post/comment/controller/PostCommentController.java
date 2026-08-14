@@ -5,6 +5,8 @@ import com.back.p67260811.domain.post.comment.entity.PostComment;
 import com.back.p67260811.domain.post.post.entity.Post;
 import com.back.p67260811.domain.post.post.service.PostService;
 import com.back.p67260811.global.dto.RsData;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -17,6 +19,7 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/posts/{postId}/comments")
+@Tag(name = "ApiV1CommentController", description = "댓글 API")
 public class PostCommentController {
 
     private final PostService postService;
@@ -27,6 +30,7 @@ public class PostCommentController {
         String content
     ){}
 
+    @Operation(summary = "다건 조회")
     @GetMapping()
     public List<PostCommentDto> list(
             @PathVariable int postId
@@ -40,6 +44,7 @@ public class PostCommentController {
         return commentDtoList;
     }
 
+    @Operation(summary = "단건 조회")
     @GetMapping("/{commentId}")
     public PostCommentDto item(
             @PathVariable int postId,
@@ -55,6 +60,7 @@ public class PostCommentController {
 
     @PostMapping()
     @Transactional
+    @Operation(summary = "댓글 작성")
     public RsData<PostCommentDto> write(
             @PathVariable int postId,
             @Valid CommentWriteForm form
@@ -74,6 +80,7 @@ public class PostCommentController {
     }
 
     @DeleteMapping("/{commentId}")
+    @Operation(summary = "댓글 삭제")
     @Transactional
     public RsData<Void> delete(
             @PathVariable int postId,
@@ -98,6 +105,7 @@ public class PostCommentController {
 
     @PatchMapping("/{commentId}")
     @Transactional
+    @Operation(summary = "댓글 수정")
     public RsData<Void> modify(
             @PathVariable int postId,
             @PathVariable int commentId,
