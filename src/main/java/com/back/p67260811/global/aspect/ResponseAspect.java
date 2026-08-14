@@ -40,7 +40,7 @@ public class ResponseAspect {
             Object rst = joinPoint.proceed(); // 실제 수행 메서드
 
             if(rst instanceof RsData rsData) {
-                int statusCode = 201;
+                int statusCode = rsData.getStatusCode();
                 response.setStatus(statusCode);
             }
 
