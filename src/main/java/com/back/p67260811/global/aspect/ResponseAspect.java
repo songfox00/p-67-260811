@@ -36,13 +36,13 @@ public class ResponseAspect {
             @annotation(org.springframework.web.bind.annotation.ResponseBody)
             """)
     public Object responseAspect(ProceedingJoinPoint joinPoint) throws Throwable {
-        
-        Object rst = joinPoint.proceed(); // 실제 수행 메서드
 
-        if(rst instanceof RsData rsData) {
-            int statusCode = 201;
-            response.setStatus(statusCode);
-        }
+            Object rst = joinPoint.proceed(); // 실제 수행 메서드
+
+            if(rst instanceof RsData rsData) {
+                int statusCode = 201;
+                response.setStatus(statusCode);
+            }
 
         return rst;
     }

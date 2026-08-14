@@ -16,7 +16,7 @@ import java.util.List;
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/v1/posts")
-public class PostController {
+public class ApiV1PostController {
 
     private final PostService postService;
 
